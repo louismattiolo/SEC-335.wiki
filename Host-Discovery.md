@@ -12,3 +12,8 @@ Both `Fping` (fast ping) and the `ping` command use ICMP to test for network con
 The `ping` command is used more for one-on-one network testing. It uses **Sequential Operation** which sends an ICMP echo request to a single target host, waits for a reply, then sends the next packet until you interrupt it with `Ctrl+C`. 
 
 The `fping` (fast ping) is a utility designed for efficiency and bulk operations. `fping` can ping multiple targets at the same time. `fping` uses a round-robin process by creating a list of all hosts and sending a single ping to each one. It then cycles back through the list, sending another ping to any host that hasn't responded, until all hosts are accounted for or a timeout is reached.
+
+
+
+
+NMAP
