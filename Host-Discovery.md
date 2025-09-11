@@ -17,3 +17,4 @@ The `fping` (fast ping) is a utility designed for efficiency and bulk operations
 
 
 ### NMAP [Host Discovey](https://nmap.org/book/man-host-discovery.html)
+Nmap sometimes behaves differently when running as a non privileged user. Be very careful. In the case of scans you should preface them with sudo because many operations and options run by nmap will need elevated privileges.  If you use output files, they will be written and owned by root so you may need to tweak permissions in order to edit.
