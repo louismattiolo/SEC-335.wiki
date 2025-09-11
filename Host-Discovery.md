@@ -3,6 +3,7 @@
 ```bash
 for i in {2..50}; do ping -c1 -W1 10.0.5.$i &>/dev/null && echo "10.0.5.$i is up"; done
 ```
+> When initially creating the bash script it had problems using the seq command so i used an i iteration command instead 
 
 ### Fping VS Ping Command
 
@@ -18,3 +19,14 @@ The `fping` (fast ping) is a utility designed for efficiency and bulk operations
 
 ### NMAP [Host Discovey](https://nmap.org/book/man-host-discovery.html)
 Nmap sometimes behaves differently when running as a non privileged user. Be very careful. In the case of scans you should preface them with sudo because many operations and options run by nmap will need elevated privileges.  If you use output files, they will be written and owned by root so you may need to tweak permissions in order to edit.
+
+### NMAP bash script to scan ips
+
+```bash
+nmap -sn 10.0.5.2-50 -oG - | awk '/Up$/{print $2}' >> sweep3.txt
+```
+
+`-oG -`: Outputs in grepable format
+
+`awk '/Up$/{print $2}'` Filters lines where the host is up and prints the IP address. The print $2 prints the second field in the line which is the ip address 
+
