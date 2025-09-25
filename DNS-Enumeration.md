@@ -65,4 +65,4 @@ This is the grep command that I used to clean up the text file and grep results 
 grep -E '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}' zt.txt | awk '{ print $1"\t\t"$5 }
 ```
 
-More info on 
+More info on [Nmap-awk-&-grep](https://github.com/louismattiolo/SEC-335/wiki/Nmap-awk-&-grep)
