@@ -13,7 +13,7 @@ sudo nmap | Executes the Nmap network scanner with elevated privileges, necessar
 --dns-server 10.0.5.22 | Forces Nmap to use the specific DNS server at 10.0.5.22 for all reverse and forward lookups.
 10.0.5.0/24 | The target range for the scan (all 256 addresses from 10.0.5.0 to 10.0.5.255).
 
-### Awk Filtering and Extraction ``awk '/pattern/ {action}'``
+## Awk Filtering and Extraction ``awk '/pattern/ {action}'``
 
 ### Filtering 
 
@@ -40,3 +40,27 @@ Action executes only on the lines that passed the filter.
     $5: Prints the 5th field, which is the hostname (e.g., mail.shire.org).
 
     $6: Prints the 6th field, which is the IP address in parentheses (e.g., (10.0.5.19)).
+
+
+***
+## Grep Filtering 
+
+This command works by using a regular expression to reliably filter the data for lines containing an IPv4 address, and then using awk to extract the hostname and the assumed IP address field. I'm only going to go over the grep part since we explained awk before but its basically the same thing grep to clean up and then pipe that to awk for formatting final result should be a hostname in first column and ip address in 2nd but with this command we were using the output of the zone transferring so the formatting is a bit wonky 
+
+```
+grep -E '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}' zt.txt | awk '{ print $1"\t\t"$5 }'
+```
+
+Filtering stage:
+
+**``grep -E``**: 
+> Invokes the grep utility with the Extended Regular Expression (-E) flag, which allows for more complex patterns (like the use of curly braces {}).
+
+**``'[0-9]{1,3}'``**: 
+> Similar to before this matches an octet—one to three digits (0-9). This covers any number from 0 to 255.
+
+**``[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}``**:
+> pattern structure of a standard four-part IPv4 address (e.g., 192.168.1.1).
+
+
+ 
