@@ -55,3 +55,12 @@ sudo nmap -p 80,443,exampleport -A -T4 -v -oA detailed-scan <TARGET_IP>
 ``-v`` → verbose
 
 ``-oA`` detailed-scan → saves results in multiple formats
+
+
+***
+
+### ``-Pn``
+Tells Nmap not to perform host discovery (no ping/ARP probes). Nmap assumes the targets are up and proceeds straight to port scanning. Use this when targets block/ignore ICMP or ping probes (firewalls, host-based rules). Note: it can make scans much slower and may try to scan hosts that are actually down.
+
+### ``-oG <file>``
+Write results in grepable format to <file>. The grepable format is a compact, line-oriented output meant for easy parsing with grep, awk, sed, or tools like nmaptocsv. You can also use ``-oG - ``to send grepable output to stdout.
