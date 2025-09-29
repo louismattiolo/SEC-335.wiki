@@ -5,10 +5,17 @@ Here are some quick commands that I found useful.
 
 ## Nmap
 
-SYN stealth scan on the target's top 100 TCP ports to quickly identify if any are open
+Aggressive scan
+```
+nmap -A <target ip>
+```
+> Best option for gathering information. Combines OS detection, version detection, script scanning, and a traceroute in a single command
+
+SYN stealth scan target's top 100 TCP ports 
 ```
 nmap -sS -p T:1-100 <target ip>
 ```
+> great to figure out basic ports that might be open 
 
 Version Detection Scan
 ```
