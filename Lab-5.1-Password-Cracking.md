@@ -148,6 +148,9 @@ Using what we have learned in the reconnaissance modules we can run a **Nmap** s
 ```
 sudo nmap -sV -p- 10.0.5.21
 ```
+<img width="700" height="219" alt="image" src="https://github.com/user-attachments/assets/7c31018a-3f1c-44b1-b1c7-00320dac2256" />
+
+
 
 ## ``drib``
 
