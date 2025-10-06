@@ -40,7 +40,7 @@ nmap -sC -sV <target ip>
 ```
 nmap -sV -p 22,80,443 <target ip>
 ```
-> ``-sV`` runs a version detection scan against open ports 22,80,443 replace these with the ports you are looking for
+> ``-sV`` runs a version detection scan against open ports 22,80,443 replace these with the ports you are looking for or to scan all ports do ``-p-``
 
 <br>
 
