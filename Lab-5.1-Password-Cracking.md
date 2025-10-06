@@ -23,7 +23,7 @@ Running some quicker tests to try and uncover a few accounts that may be using e
 Password-guessing tools use wordlists/dictionaries to test combinations of usernames and passwords. Many files are available to download but crawling websites is a useful way to gather words/usernames that may be uniquely associated with a particular organization.
 
 
-### cewl <br>
+### ``cewl`` <br>
 
 CeWL (pronounced "cool") is a Ruby application in Kali Linux used for generating custom wordlists for password cracking or brute-force attacks. It works by spidering (crawling) a target website to a specified depth and extracting unique words, which are then compiled into a list.
 
@@ -58,4 +58,47 @@ cewl -http://10.0.5.21/bios/Frodo-w frodo_wordlist.txt
 cewl -http://10.0.5.21/bios/Pippin -w pippin_wordlist.txt 
 cewl -http://10.0.5.21/bios/Bilbo -w biblo_wordlist.txt 
 cewl -http://10.0.5.21/bios/Samwise -w samwise_wordlist.txt 
+```
+
+
+## ``rsmangler``
+_rsmangler_ is a password mutation tool that generates password variants from a base wordlist by applying various transformations like leet speak, case variations, number/special character appending, and more. This is useful for password cracking and security testing. You can create "obfuscated" versions of simple passwords.
+
+### Usage
+
+ **Basic mangling with length restrictions**
+```bash
+rsmangler --file input.txt --min 9 --max 12
+```
+
+
+**Common useful flags**
+```
+rsmangler --file input.txt --min 9 --max 12 --common
+rsmangler --file input.txt --min 9 --max 12 --leet
+rsmangler --file input.txt --min 9 --max 12 --full
+```
+
+**Disable specific mangles to reduce list size**
+```
+rsmangler --file input.txt --min 9 --max 12 --no-punc --no-years
+```
+
+## Useful Commands
+```
+# Generate mangled list with size constraints
+rsmangler --file user_words.txt --min 9 --max 12 > user_mangled.txt
+
+# Check wordlist size
+wc -l user_mangled.txt
+
+# Generate with common substitutions only (smaller list)
+rsmangler --file user_words.txt --min 9 --max 12 --common > user_common.txt
+
+# Remove duplicates and sort
+rsmangler --file input.txt | sort -u > output.txt
+
+# Combine multiple user lists
+cat user1.txt user2.txt user3.txt user4.txt > combined_users.txt
+rsmangler --file combined_users.txt --min 9 --max 12 > all_mangled.txt
 ```
