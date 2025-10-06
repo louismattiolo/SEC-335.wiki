@@ -112,3 +112,15 @@ rsmangler --file combined_users.txt --min 9 --max 12 > all_mangled.txt
 | `--no-years` | No year appending | Reduces |
 | `--no-leet` | No leet speak | Reduces |
 | `--maxperm X` | Limit permutations | Drastically reduces |
+
+**Notes for Future Reference**
+
+   * Always start with ``--common`` flag to avoid excessively large lists
+
+   * Use length constraints (``--min``/``--max``) matching target password policies
+
+   * The ``wc -l`` command is essential for monitoring list size
+
+   * For targeted attacks, create separate lists per user rather than combined
+
+   * Consider using ``--maxperm`` when working with multiple input words to prevent combinatorial explosion
