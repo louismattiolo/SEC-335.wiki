@@ -149,4 +149,26 @@ Using what we have learned in the reconnaissance modules we can run a **Nmap** s
 sudo nmap -sV -p- 10.0.5.21
 ```
 
-Let's see if we can get a little more information on the website such as hidden directories. The ``dirb`` command is perfect for this we can run it against the webserver. Make sure to Turn off recursion.  
+## ``drib``
+
+**``dirb``** is a web content scanner that brute-forces directories and files on web servers using wordlists. It's useful for discovering hidden resources, administrative interfaces, backup files, and other content not linked from the main website.
+
+Let's see if we can get a little more information on the website such as hidden directories. The ``dirb`` command is perfect for this we can run it against the webserver. <br>
+
+### Basic Command Syntax
+```
+# Basic directory scanning
+dirb http://target.com
+
+# Disable recursion (single-level scanning)
+dirb http://target.com -r
+
+# With custom wordlist
+dirb http://target.com /usr/share/wordlists/dirb/common.txt
+
+# Specific port
+dirb http://target.com:8080
+
+# Save output to file
+dirb http://target.com -o scan_results.txt|
+```
