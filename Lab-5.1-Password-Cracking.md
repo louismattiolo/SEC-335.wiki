@@ -47,12 +47,12 @@ cewl [OPTIONS] <url>
 
 The goal is to use cewl to create a custom wordlist for the shire bio pages of Frodo, Pippin, Bilbo and Samwise from [http://10.0.5.21/bios](). Make sure you crawl the full page as opposed to the shortened version!
 
-spider all subsites:
+**spider all subsites:**
 ```
 cewl -d 1 http://10.0.5.21/bios -w bios_wordlist.txt
 ```
 
-or to get individual results
+**or to get individual results**
 ```
 cewl -http://10.0.5.21/bios/Frodo-w frodo_wordlist.txt
 cewl -http://10.0.5.21/bios/Pippin -w pippin_wordlist.txt 
@@ -60,9 +60,22 @@ cewl -http://10.0.5.21/bios/Bilbo -w biblo_wordlist.txt
 cewl -http://10.0.5.21/bios/Samwise -w samwise_wordlist.txt 
 ```
 
+***
+
 
 ## ``rsmangler``
-_rsmangler_ is a password mutation tool that generates password variants from a base wordlist by applying various transformations like leet speak, case variations, number/special character appending, and more. This is useful for password cracking and security testing. You can create "obfuscated" versions of simple passwords.
+_rsmangler_ is a password mutation tool that generates password variants (essentially it "_mangles_" them) from a base wordlist by applying various transformations like leet speak, case variations, number/special character appending, and more. This is useful for password cracking and security testing. You can create "obfuscated" versions of simple passwords. <br>
+
+**Commands used to generate password lists for each user**
+```
+rsmangler --min 9 --max 12 --file frodo.txt --output frodo_mangled.txt
+rsmangler --min 9 --max 12 --file pippin.txt --output pippin_mangled.txt
+rsmangler --min 9 --max 12 --file bilbo.txt --output bilbo_mangled.txt
+rsmangler --min 9 --max 12 --file samwise.txt --output samwise_mangled.txt
+```
+
+<br>
+<br>
 
 ### Usage
 
@@ -71,7 +84,6 @@ _rsmangler_ is a password mutation tool that generates password variants from a 
 rsmangler --file input.txt --min 9 --max 12
 ```
 
-
 **Common useful flags**
 ```
 rsmangler --file input.txt --min 9 --max 12 --common
@@ -79,9 +91,9 @@ rsmangler --file input.txt --min 9 --max 12 --leet
 rsmangler --file input.txt --min 9 --max 12 --full
 ```
 
-**Disable specific mangles to reduce list size**
+**To check the size of each generated list:**
 ```
-rsmangler --file input.txt --min 9 --max 12 --no-punc --no-years
+wc -l *_mangled.txt
 ```
 
 ## Useful Commands
@@ -89,11 +101,11 @@ rsmangler --file input.txt --min 9 --max 12 --no-punc --no-years
 # Generate mangled list with size constraints
 rsmangler --file user_words.txt --min 9 --max 12 > user_mangled.txt
 
-# Check wordlist size
-wc -l user_mangled.txt
-
 # Generate with common substitutions only (smaller list)
 rsmangler --file user_words.txt --min 9 --max 12 --common > user_common.txt
+
+# Disable specific mangles to reduce list size
+rsmangler --file input.txt --min 9 --max 12 --no-punc --no-years
 
 # Remove duplicates and sort
 rsmangler --file input.txt | sort -u > output.txt
@@ -102,7 +114,8 @@ rsmangler --file input.txt | sort -u > output.txt
 cat user1.txt user2.txt user3.txt user4.txt > combined_users.txt
 rsmangler --file combined_users.txt --min 9 --max 12 > all_mangled.txt
 ```
-### Important Switches to Control Output Size
+### Important Switches to Control Output Size 
+> **Note that switches disable certain "mangles"**
 
 | Switch | Purpose | Effect on List Size |
 |--------|---------|---------------------|
@@ -116,11 +129,7 @@ rsmangler --file combined_users.txt --min 9 --max 12 > all_mangled.txt
 **Notes for Future Reference**
 
    * Always start with ``--common`` flag to avoid excessively large lists
-
    * Use length constraints (``--min``/``--max``) matching target password policies
-
    * The ``wc -l`` command is essential for monitoring list size
-
    * For targeted attacks, create separate lists per user rather than combined
-
    * Consider using ``--maxperm`` when working with multiple input words to prevent combinatorial explosion
