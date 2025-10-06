@@ -73,6 +73,8 @@ rsmangler --min 9 --max 12 --file pippin.txt --output pippin_mangled.txt
 rsmangler --min 9 --max 12 --file bilbo.txt --output bilbo_mangled.txt
 rsmangler --min 9 --max 12 --file samwise.txt --output samwise_mangled.txt
 ```
+> Note:  the list to be mangled needs to have a newline at the bottom of it.  When you look at it in nano, make sure there is a line after the last word.
+
 
 <br>
 <br>
