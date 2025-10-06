@@ -135,3 +135,18 @@ rsmangler --file combined_users.txt --min 9 --max 12 > all_mangled.txt
    * The ``wc -l`` command is essential for monitoring list size
    * For targeted attacks, create separate lists per user rather than combined
    * Consider using ``--maxperm`` when working with multiple input words to prevent combinatorial explosion
+
+
+***
+
+## Part 3: Password Guessing
+**Target Server:** `10.0.5.21`
+
+Using what we have learned in the reconnaissance modules we can run a **Nmap** scan to determine any listening tcp services & to determine the service versions. You can find a detailed version of the command here [Quick Commands](https://github.com/louismattiolo/SEC-335/wiki/Quick-Commands)
+
+**Runs a version detection scan against all ports**
+```
+sudo nmap -sV -p- 10.0.5.21
+```
+
+Let's see if we can get a little more information on the website such as hidden directories. The ``dirb`` command is perfect for this we can run it against the webserver. Make sure to Turn off recursion.  
