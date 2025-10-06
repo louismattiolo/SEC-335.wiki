@@ -102,3 +102,13 @@ rsmangler --file input.txt | sort -u > output.txt
 cat user1.txt user2.txt user3.txt user4.txt > combined_users.txt
 rsmangler --file combined_users.txt --min 9 --max 12 > all_mangled.txt
 ```
+### Important Switches to Control Output Size
+
+| Switch | Purpose | Effect on List Size |
+|--------|---------|---------------------|
+| `--common` | Only common substitutions | Reduces significantly |
+| `--min X --max Y` | Length constraints | Reduces based on range |
+| `--no-punc` | No punctuation | Reduces |
+| `--no-years` | No year appending | Reduces |
+| `--no-leet` | No leet speak | Reduces |
+| `--maxperm X` | Limit permutations | Drastically reduces |
