@@ -155,6 +155,12 @@ sudo nmap -sV -p- 10.0.5.21
 
 Let's see if we can get a little more information on the website such as hidden directories. The ``dirb`` command is perfect for this we can run it against the webserver. <br>
 
+**Command to run:**
+```
+dirb http://10.0.5.21 -r
+```
+
+
 ### Basic Command Syntax
 ```
 # Basic directory scanning
@@ -172,3 +178,5 @@ dirb http://target.com:8080
 # Save output to file
 dirb http://target.com -o scan_results.txt|
 ```
+
+
