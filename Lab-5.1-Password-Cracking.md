@@ -69,16 +69,32 @@ cewl  http://10.0.5.21/bios/samwise -w samwise_wordlist.txt
 
 ***
 
+## Part 2.5 Cutting out the bloat
+
+Coollll stuff man now we got a wordlist we can use to start cracking the password. From each of the word list you should pick out 4-5 unique words for each of the targets users. But manually doing that is long and I can do it much faster with the terminal. <br> For my epic swag one liner of awsomeness I used a combination of ``grep`` and some ``coreutils``
+
+```
+grep '^[A-Z][a-z]\{3,15\}$' frodo_wordlist.txt | sort | uniq | head -8 > frodo_seeds.txt
+```
+**This will:** <br>
+Find Proper Nouns ``(^[A-Z][a-z])`` <br>
+Between 4-15 characters long ``({3,15})``  <br>
+Remove duplicates ``(sort | uniq)``  <br>
+Take only the first 8 results: ``(head -8)``  <br>
+ 
+Cool now that you have your new wordlist file or "seed" file let's move onto rsmangler where we can create password variants & start cracking. 
+
+***
 
 ## ``rsmangler``
 _rsmangler_ is a password mutation tool that generates password variants (essentially it "_mangles_" them) from a base wordlist by applying various transformations like leet speak, case variations, number/special character appending, and more. This is useful for password cracking and security testing. You can create "obfuscated" versions of simple passwords. <br>
 
 **Commands used to generate password lists for each user**
 ```
-rsmangler --min 9 --max 12 --file frodo_wordlist.txt --output frodo_mangled.txt
-rsmangler --min 9 --max 12 --file pippin_wordlist.txt --output pippin_mangled.txt
-rsmangler --min 9 --max 12 --file bilbo_wordlist.txt --output bilbo_mangled.txt
-rsmangler --min 9 --max 12 --file samwise_wordlist.txt --output samwise_mangled.txt
+rsmangler --min 9 --max 12 --file frodo_seeds.txt --output frodo_mangled.txt
+rsmangler --min 9 --max 12 --file pippin_seeds.txt --output pippin_mangled.txt
+rsmangler --min 9 --max 12 --file bilbo_seeds.txt --output bilbo_mangled.txt
+rsmangler --min 9 --max 12 --file samwise_seeds.txt --output samwise_mangled.txt
 ```
 > Note:  the list to be mangled needs to have a newline at the bottom of it.  When you look at it in nano, make sure there is a line after the last word.
 
@@ -197,10 +213,13 @@ dirb http://target.com:8080
 # Save output to file
 dirb http://target.com -o scan_results.txt|
 ```
-</summary>
+</details>
 
 
 ***
 
 ## Cracking the http password
+
+Going to the (http://10.0.5.21/admin) link we can see a password promoted page. Now let's crack it! 
+<img width="940" height="553" alt="image" src="https://github.com/user-attachments/assets/3076782a-799c-4e1b-8a99-1037d9cf20f6" />
 
