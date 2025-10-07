@@ -61,10 +61,10 @@ cewl -d 1 http://10.0.5.21/bios -w bios_wordlist.txt
 
 **or to get individual results**
 ```
-cewl  http://10.0.5.21/bios/Frodo -w frodo_wordlist.txt
-cewl  http://10.0.5.21/bios/Pippin -w pippin_wordlist.txt 
-cewl  http://10.0.5.21/bios/Bilbo -w biblo_wordlist.txt 
-cewl  http://10.0.5.21/bios/Samwise -w samwise_wordlist.txt 
+cewl  http://10.0.5.21/bios/frodo -w frodo_wordlist.txt
+cewl  http://10.0.5.21/bios/pippin -w pippin_wordlist.txt 
+cewl  http://10.0.5.21/bios/bilbo -w biblo_wordlist.txt 
+cewl  http://10.0.5.21/bios/samwise -w samwise_wordlist.txt 
 ```
 
 ***
@@ -75,10 +75,10 @@ _rsmangler_ is a password mutation tool that generates password variants (essent
 
 **Commands used to generate password lists for each user**
 ```
-rsmangler --min 9 --max 12 --file frodo.txt --output frodo_mangled.txt
-rsmangler --min 9 --max 12 --file pippin.txt --output pippin_mangled.txt
-rsmangler --min 9 --max 12 --file bilbo.txt --output bilbo_mangled.txt
-rsmangler --min 9 --max 12 --file samwise.txt --output samwise_mangled.txt
+rsmangler --min 9 --max 12 --file frodo_wordlist.txt --output frodo_mangled.txt
+rsmangler --min 9 --max 12 --file pippin_wordlist.txt --output pippin_mangled.txt
+rsmangler --min 9 --max 12 --file bilbo_wordlist.txt --output bilbo_mangled.txt
+rsmangler --min 9 --max 12 --file samwise_wordlist.txt --output samwise_mangled.txt
 ```
 > Note:  the list to be mangled needs to have a newline at the bottom of it.  When you look at it in nano, make sure there is a line after the last word.
 
