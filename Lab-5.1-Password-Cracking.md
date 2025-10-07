@@ -190,7 +190,19 @@ Applies permutations, substitutions, and leet speak <br>
 
 Replaces "seeds" with "mangled" in filename <br>
 Saves output to new file (bilbo_seeds.txt → bilbo_mangled.txt) <br>
-</details
+</details>
+
+You can tell if the script is working by running these commands
+```
+# Check file sizes growing
+ls -la *mangled.txt 
+
+# Watch Line count increase
+watch -n 5 'wc -l *mangled.txt'
+```
+You can also tell by seeing the cpu usage at 100% <br>
+<img width="495" height="70" alt="image" src="https://github.com/user-attachments/assets/847a22b0-57f7-4ceb-b027-83834a1cbc62" />
+
 
 ***
 
