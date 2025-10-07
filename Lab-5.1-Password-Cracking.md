@@ -31,6 +31,11 @@ The basic syntax is easy
 ```
 cewl [OPTIONS] <url>
 ``` 
+<details>
+<summary> Click to show more commands </summary>
+
+## cewl commands
+
 | Option | Description | Example |
 | :--- | :--- | :--- |
 | `-w <file>` | Write output to a specified file. | `cewl -w list.txt` |
@@ -42,6 +47,8 @@ cewl [OPTIONS] <url>
 | `-c` | Show the count for each word found. | `cewl -c` |
 | `--meta` | Include metadata (e.g., from image/document files). | `cewl --meta` |
 | `--auth_user`, `--auth_pass` | Specify credentials for basic or digest HTTP authentication. | `--auth_user user --auth_pass pass` |
+
+</details>
 
 <br>
 
@@ -76,9 +83,6 @@ rsmangler --min 9 --max 12 --file samwise.txt --output samwise_mangled.txt
 > Note:  the list to be mangled needs to have a newline at the bottom of it.  When you look at it in nano, make sure there is a line after the last word.
 
 
-<br>
-<br>
-
 ### Usage
 
  **Basic mangling with length restrictions**
@@ -98,6 +102,9 @@ rsmangler --file input.txt --min 9 --max 12 --full
 wc -l *_mangled.txt
 ```
 
+<details>
+<summary> Click to show more commands </summary>
+
 ## Useful Commands
 ```
 # Generate mangled list with size constraints
@@ -116,6 +123,8 @@ rsmangler --file input.txt | sort -u > output.txt
 cat user1.txt user2.txt user3.txt user4.txt > combined_users.txt
 rsmangler --file combined_users.txt --min 9 --max 12 > all_mangled.txt
 ```
+
+
 ### Important Switches to Control Output Size 
 > **Note that switches disable certain "mangles"**
 
@@ -136,6 +145,7 @@ rsmangler --file combined_users.txt --min 9 --max 12 > all_mangled.txt
    * For targeted attacks, create separate lists per user rather than combined
    * Consider using ``--maxperm`` when working with multiple input words to prevent combinatorial explosion
 
+</details>
 
 ***
 
@@ -162,9 +172,15 @@ Let's see if we can get a little more information on the website such as hidden 
 ```
 dirb http://10.0.5.21 -r
 ```
+<img width="431" height="490" alt="image" src="https://github.com/user-attachments/assets/d0193991-c656-4648-9bd4-6c3f6666fff0" />
 
 
-### Basic Command Syntax
+
+<details>
+<summary>Click to show more commands</summary>
+
+
+## drib commands
 ```
 # Basic directory scanning
 dirb http://target.com
@@ -181,5 +197,5 @@ dirb http://target.com:8080
 # Save output to file
 dirb http://target.com -o scan_results.txt|
 ```
-
+</summary>
 
