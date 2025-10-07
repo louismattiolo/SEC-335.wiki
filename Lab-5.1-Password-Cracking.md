@@ -301,6 +301,23 @@ echo "=== COMPLETE ==="
 grep "login" *_results.txt
 
 ```
+Here we can see the passwords being outputed <br>
+<img width="674" height="121" alt="image" src="https://github.com/user-attachments/assets/6c0cc58b-8f0b-4735-a319-2b1ef4655208" /> <br>
+To check on the overall status use ``grep "login" *_results.txt`` <br>
+<img width="775" height="103" alt="image" src="https://github.com/user-attachments/assets/7e8df3f4-a48e-4013-9920-80e4bf153a95" /> <br>
 
+You may need to repeat the mangling if you did not get the right password i had to redo it twice but because of the scripts it was super easy!
 
+Here are all of the final passwords:
+
+| Username | Password | Service |
+|---|---|---|
+| frodo.baggins | Strider2020 | ssh |
+| peregrin.took | 28Peregrin | ssh |
+| bilbo.baggins | Frodo2013 | ssh |
+| samwise.gamgee | Mallorn79 | ssh |
+| frodo | 1Brandywine | http |
+| bilbo | Rivendell107 | http |
+| pippin | adminPippin | http |
+| samwise | RosieRosie | http |
 
