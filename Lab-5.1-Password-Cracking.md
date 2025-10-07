@@ -180,7 +180,7 @@ dirb http://10.0.5.21 -r
 <summary>Click to show more commands</summary>
 
 
-## drib commands
+### drib commands
 ```
 # Basic directory scanning
 dirb http://target.com
@@ -198,4 +198,9 @@ dirb http://target.com:8080
 dirb http://target.com -o scan_results.txt|
 ```
 </summary>
+
+
+***
+
+## Cracking the http password
 
