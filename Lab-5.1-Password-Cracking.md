@@ -61,10 +61,10 @@ cewl -d 1 http://10.0.5.21/bios -w bios_wordlist.txt
 
 **or to get individual results**
 ```
-cewl -http://10.0.5.21/bios/Frodo-w frodo_wordlist.txt
-cewl -http://10.0.5.21/bios/Pippin -w pippin_wordlist.txt 
-cewl -http://10.0.5.21/bios/Bilbo -w biblo_wordlist.txt 
-cewl -http://10.0.5.21/bios/Samwise -w samwise_wordlist.txt 
+cewl  http://10.0.5.21/bios/Frodo -w frodo_wordlist.txt
+cewl  http://10.0.5.21/bios/Pippin -w pippin_wordlist.txt 
+cewl  http://10.0.5.21/bios/Bilbo -w biblo_wordlist.txt 
+cewl  http://10.0.5.21/bios/Samwise -w samwise_wordlist.txt 
 ```
 
 ***
