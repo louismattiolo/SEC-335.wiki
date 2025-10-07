@@ -73,15 +73,15 @@ Coollll stuff man now we got a wordlist we can use to start cracking the passwor
 
 **epic swag one liner of awsomeness:**
 ```bash
-for file in bilbo_wordlist.txt bios_wordlist.txt frodo_wordlist.txt pippin_wordlist.txt samwise_wordlist.txt; do grep '^[A-Z]' "$file" | head -6 > "${file/wordlist/seeds}"; done
+for file in *wordlist.txt; do grep -E '^[A-Z][a-z]+$' "$file" | sort -u > "${file/wordlist/seeds}"; done
 ```
 **This will:** <br>
 Find Proper Nouns ``(^[A-Z][a-z])`` <br>
 Between 4-15 characters long ``({3,15})``  <br>
-Remove duplicates ``(sort | uniq)``  <br>
-Take only the first 8 results: ``(head -8)``  <br>
+Remove duplicates ``sort -u ``  <br>
+
  
-Cool now that you have your new wordlist files or "seed" file let's move onto rsmangler where we can create password variants & start cracking. 
+Cool now that you have your new wordlist files or "seed" file start to look through and try to cut down a bit more words the less the better but we still want a wide range to crack the passcode. After you're done let's move onto rsmangler where we can create password variants & start cracking. 
 
 ***
 
