@@ -98,7 +98,8 @@ rsmangler --min 9 --max 12 --file samwise_seeds.txt --output samwise_mangled.txt
 > Note:  the list to be mangled needs to have a newline at the bottom of it.  When you look at it in nano, make sure there is a line after the last word.
 
 
-### Usage
+<details>
+### <summary>Click here to see more info about usage & syntax</summary>
 
  **Basic mangling with length restrictions**
 ```bash
@@ -161,6 +162,35 @@ rsmangler --file combined_users.txt --min 9 --max 12 > all_mangled.txt
    * Consider using ``--maxperm`` when working with multiple input words to prevent combinatorial explosion
 
 </details>
+</details>
+
+Psst I have a secret for you here. I have another epic one liner you can use for this. 
+
+```bash
+for seed in *seeds.txt; do rsmangler --file "$seed" --min 9 --max 12 --perms --common --leet > "${seed/seeds/mangled}"; done
+```
+This will create all the mangled.txt files in the current directory <br> 
+<details>
+ <summary>Click here to see how this command works!</summary>
+Breakdown
+
+``for seed in *seeds.txt; do`` <br>
+
+Loops through all files ending with seeds.txt <br>
+seed variable holds each filename <br>
+<br>
+
+``rsmangler --file "$seed" --min 9 --max 12 --perms --common --leet`` <br>
+
+Runs rsmangler on the current file  <br>
+Creates passwords 9-12 characters long <br>
+Applies permutations, substitutions, and leet speak <br>
+
+``> "${seed/seeds/mangled}"`` <br>
+
+Replaces "seeds" with "mangled" in filename <br>
+Saves output to new file (bilbo_seeds.txt → bilbo_mangled.txt) <br>
+</details
 
 ***
 
