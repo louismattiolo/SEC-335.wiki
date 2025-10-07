@@ -50,8 +50,6 @@ cewl [OPTIONS] <url>
 
 </details>
 
-<br>
-
 The goal is to use cewl to create a custom wordlist for the shire bio pages of Frodo, Pippin, Bilbo and Samwise from [http://10.0.5.21/bios](). Make sure you crawl the full page as opposed to the shortened version!
 
 **spider all subsites:**
@@ -71,10 +69,11 @@ cewl  http://10.0.5.21/bios/samwise -w samwise_wordlist.txt
 
 ## Part 2.5 Cutting out the bloat
 
-Coollll stuff man now we got a wordlist we can use to start cracking the password. From each of the word list you should pick out 4-5 unique words for each of the targets users. But manually doing that is long and I can do it much faster with the terminal. <br> For my epic swag one liner of awsomeness I used a combination of ``grep`` and some ``coreutils``
+Coollll stuff man now we got a wordlist we can use to start cracking the password. From each of the word list you should pick out 4-5 unique words for each of the targets users. But manually doing that is long and I can do it much faster with the terminal and some basic scripting. <br> For my epic swag one liner of awsomeness I used a combination of ``grep`` and some ``coreutils``
 
-```
-grep '^[A-Z][a-z]\{3,15\}$' frodo_wordlist.txt | sort | uniq | head -8 > frodo_seeds.txt
+**epic swag one liner of awsomeness:**
+```bash
+for file in bilbo_wordlist.txt bios_wordlist.txt frodo_wordlist.txt pippin_wordlist.txt samwise_wordlist.txt; do grep '^[A-Z]' "$file" | head -6 > "${file/wordlist/seeds}"; done
 ```
 **This will:** <br>
 Find Proper Nouns ``(^[A-Z][a-z])`` <br>
@@ -82,7 +81,7 @@ Between 4-15 characters long ``({3,15})``  <br>
 Remove duplicates ``(sort | uniq)``  <br>
 Take only the first 8 results: ``(head -8)``  <br>
  
-Cool now that you have your new wordlist file or "seed" file let's move onto rsmangler where we can create password variants & start cracking. 
+Cool now that you have your new wordlist files or "seed" file let's move onto rsmangler where we can create password variants & start cracking. 
 
 ***
 
