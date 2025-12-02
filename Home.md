@@ -32,6 +32,30 @@ Welcome to the SEC-335 wiki!
 
 </details>
 
+<details>
+<summary><h3>Permissions Quick Refrence </h3></summary>
+
+
+
+| Octal | Binary | Symbolic | Description |
+|-------|--------|----------|-------------|
+| 0 | 000 | --- | No permissions |
+| 1 | 001 | --x | Execute only |
+| 2 | 010 | -w- | Write only |
+| 3 | 011 | -wx | Write and execute |
+| 4 | 100 | r-- | Read only |
+| 5 | 101 | r-x | Read and execute |
+| 6 | 110 | rw- | Read and write |
+| 7 | 111 | rwx | All permissions |
+| 4000 | - | s in user x | SUID bit |
+| 2000 | - | s in group x | SGID bit |
+| 1000 | - | t in others x | Sticky bit |
+
+[SUID and World‐Writable File Hunting ‐ Quick Reference](https://github.com/louismattiolo/SEC-335/wiki/SUID-and-World%E2%80%90Writable-File-Hunting-%E2%80%90-Quick-Reference)
+
+</details>
+
+
 
 ***
 
