@@ -140,8 +140,7 @@ sqlmap -u "http://127.0.0.1:8090/Less-1?id=1" --level=3 --risk=2 -D security -T 
 
 **Output Location:** `~/.local/share/sqlmap/output/127.0.0.1/dump/security/users.csv`
 
-**Screenshot:**  
-![sqlmap Users Dump](screenshots/sqlmap-users-dump.png)
+
 
 ---
 
