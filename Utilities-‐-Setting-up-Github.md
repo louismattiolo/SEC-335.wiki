@@ -7,9 +7,7 @@
 
 <br>
 
-2. Get super user and create SSH keys
-
-``sudo su`` -> Gets super user
+2. Create SSH keys
 
 ``ssh-keygen -t ed25519 -C "louis.mattiolo@mymail.champlain.edu"`` -> Creates SSH keys with ed25519 algorithm for my school account. 
 > Note when doing this lab we migrated over to new VM's which are not fully setup yet you may need to run an apt update along with an upgrade to openssh-client and server ``sudo apt upgrade openssh-client openssh-server``
@@ -17,27 +15,23 @@
 3. When you're prompted "Enter a file in which to save the key" press Enter to accept
 the default file location. Enter a passphrase. 
 
-This will create the "/root/.ssh" directory and save your keys to the file "id_ed25519"
-> Note that GitHub will not accept an empty passphrase 
+This will create the "~/.ssh" directory and save your keys to the file "id_ed25519"
+> Note: A passphrase is optional — leaving it empty is valid and GitHub will still accept your key. A passphrase simply adds a local layer of protection to your private key file.
 
 4. Make sure SSH agent is running 
-   
-``eval"$(ssh-agent-s)"`` -> checks if SSH agent is running
-<br>
 
-<img width="284" height="70" alt="image" src="https://github.com/user-attachments/assets/66940fe1-c18e-4d1b-b5ef-febace205eb9" />
+``eval "$(ssh-agent -s)"`` -> checks if SSH agent is running
+
 
 5. Add your SSH private key to the ssh-agent.  
 
-``ssh-add /root/.ssh/id_ed25519``  
+``ssh-add ~/.ssh/id_ed25519``  
 <br>
 
-<img width="658" height="89" alt="image" src="https://github.com/user-attachments/assets/fa7f4b10-d51c-438e-8e95-d3aa4abc012b" />
-<br>
 
 6. Print your key and copy it to your clipboard (including email address)
 
-``cat /root/.ssh/id_ed25519.pub``
+``cat ~/.ssh/id_ed25519``
 
 7. Go to Github and click on settings in the top right corner. Go to SSH and GPG keys in the left menu 
 
@@ -72,13 +66,14 @@ This will create the "/root/.ssh" directory and save your keys to the file "id_e
 
 2. Now your Github repo should have a folder you can list it with ls
 
-3. File commit
-
-``git commit -m "Upload test file" -> attempts a commit with the note "Upload test file"
-
-4. Git add
+3. Git add
 
 ``git add.`` -> adds every new file and changed file to commit 
+
+4. File commit
+
+``git commit -m "Upload test file" `` -> attempts a commit with the note "Upload test file"
+
 
 5. Git push 
 
