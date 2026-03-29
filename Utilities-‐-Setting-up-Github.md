@@ -31,7 +31,7 @@ This will create the "~/.ssh" directory and save your keys to the file "id_ed255
 
 6. Print your key and copy it to your clipboard (including email address)
 
-``cat ~/.ssh/id_ed25519``
+``cat ~/.ssh/id_ed25519.pub``
 
 7. Go to Github and click on settings in the top right corner. Go to SSH and GPG keys in the left menu 
 
